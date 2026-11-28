@@ -160,9 +160,34 @@ FAMILIES: list[Family] = [
          _guarded("oracle", "oracle_mpc", privileged=True), tuned_from="guarded_mpc_e1"),
 ]
 
-# Post hoc round 3 ablation variants (kept separate from the 17-family spec catalog).
+# Post hoc round 3 and 4 ablation variants (kept separate from the 17-family spec catalog).
 ABLATION_FAMILIES: list[Family] = [
     _fam("guarded_mpc_e1_g0", "candidate", (DEFAULT_MPC_GAMMA,), DEFAULT_MPC_GAMMA,
          _guarded_g0("e1", "guarded_mpc_e1_g0"), tuned_from="guarded_mpc_e1"),
+    _fam("pop_mpc_g0", "oblivious", (DEFAULT_MPC_GAMMA,), DEFAULT_MPC_GAMMA,
+         _guarded_g0("population", "pop_mpc_g0"), tuned_from="pop_mpc"),
+]
+
+
+# Post hoc round 5 (acn/POSTHOC_ROUND5_PROTOCOL.md): common-settings ladder and real-data baselines.
+def _mpc_ce_forced(name: str, W: int, m: int | None = None, k: int | None = None):
+    """CE-MPC with W (and optionally m, k) forced; other settings from the frozen mpc_ce row."""
+    def make(cfg: dict, params: PopulationParams):
+        from .mpc import mpc_ce
+        return mpc_ce(W, cfg["m"] if m is None else m, cfg["k"] if k is None else k, name=name)
+    return make
+
+
+def _make_sllf_ablation(cfg: dict, params: PopulationParams):
+    from .posthoc import SmoothedLLF
+    return SmoothedLLF(name="sllf")
+
+
+ABLATION_FAMILIES += [
+    _fam("mpc_ce_w24", "oblivious", (DEFAULT_MPC_K,), DEFAULT_MPC_K,
+         _mpc_ce_forced("mpc_ce_w24", 24), tuned_from="mpc_ce"),
+    _fam("mpc_ce_m1", "oblivious", (DEFAULT_MPC_K,), DEFAULT_MPC_K,
+         _mpc_ce_forced("mpc_ce_m1", 24, m=1, k=0), tuned_from="mpc_ce"),
+    _fam("sllf", "oblivious", (_CE_POINT,), _CE_POINT, _make_sllf_ablation, tuned_from="ce_llf"),
 ]
 ABLATION_BY_NAME: dict[str, Family] = {f.name: f for f in ABLATION_FAMILIES}

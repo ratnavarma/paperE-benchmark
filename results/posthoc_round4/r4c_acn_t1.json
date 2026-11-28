@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "event_hours": [
+      17
+    ],
+    "deltas_min": [
+      30
+    ],
+    "min_remaining_kwh": 0.25,
+    "min_sessions_per_day": 10,
+    "n_boot": 10000,
+    "boot_seed": 710000,
+    "site_day_counts": {
+      "caltech": 71,
+      "jpl": 75,
+      "office001": 5
+    },
+    "pooled_site_day_count": 151
+  },
+  "sites": {
+    "caltech": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 71,
+          "n_site_days_with_pop": 68,
+          "n_pop_sessions": 190,
+          "n_regime_sessions": 30,
+          "total_remaining_kwh": 589.8786559227187,
+          "regime_remaining_kwh": 44.81883636637047,
+          "share": 0.15789473684210525,
+          "share_ci": [
+            0.10599078341013826,
+            0.20930536953610127
+          ],
+          "energy_at_risk": 0.07597975603348885,
+          "energy_at_risk_ci": [
+            0.044503382722860405,
+            0.11702053012923254
+          ]
+        }
+      }
+    },
+    "jpl": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 75,
+          "n_site_days_with_pop": 73,
+          "n_pop_sessions": 717,
+          "n_regime_sessions": 227,
+          "total_remaining_kwh": 4078.1266255827286,
+          "regime_remaining_kwh": 445.8976626096851,
+          "share": 0.31659693165969316,
+          "share_ci": [
+            0.2807017543859649,
+            0.3529411764705882
+          ],
+          "energy_at_risk": 0.10933884686475877,
+          "energy_at_risk_ci": [
+            0.09117974573162811,
+            0.12935031477345374
+          ]
+        }
+      }
+    },
+    "office001": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 5,
+          "n_site_days_with_pop": 5,
+          "n_pop_sessions": 15,
+          "n_regime_sessions": 1,
+          "total_remaining_kwh": 57.91142310794989,
+          "regime_remaining_kwh": 0.44871674978267784,
+          "share": 0.06666666666666667,
+          "share_ci": [
+            0.0,
+            0.25
+          ],
+          "energy_at_risk": 0.007748328839135012,
+          "energy_at_risk_ci": [
+            0.0,
+            0.026966349331885367
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "17:00": {
+      "30": {
+        "delta_min": 30,
+        "n_site_days": 151,
+        "n_site_days_with_pop": 146,
+        "n_pop_sessions": 922,
+        "n_regime_sessions": 258,
+        "total_remaining_kwh": 4725.916704613398,
+        "regime_remaining_kwh": 491.16521572583827,
+        "share": 0.279826464208243,
+        "share_ci": [
+          0.2474668260807022,
+          0.3117318924947901
+        ],
+        "energy_at_risk": 0.10393014655682936,
+        "energy_at_risk_ci": [
+          0.08716346888422873,
+          0.12153529302523908
+        ]
+      }
+    }
+  }
+}

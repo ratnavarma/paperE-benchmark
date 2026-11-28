@@ -2,7 +2,7 @@
 
 This repository holds the code, synthetic data and results for scheduling recovery under late delivery confirmation.
 
-Release v1.1 adds the real-data study on ACN-Data, Palo Alto and Perth & Kinross sessions (see Real-data study below). Release v1.0 holds the synthetic benchmark.
+Release v1.2 adds post hoc rounds 4 and 5 of the real-data study (see Post hoc rounds 4 and 5 below). Release v1.1 adds the real-data study on ACN-Data, Palo Alto and Perth & Kinross sessions. Release v1.0 holds the synthetic benchmark.
 
 ## Data
 
@@ -21,6 +21,16 @@ Real EV charging sessions are used for arrival, departure and energy timing only
   - City of Palo Alto EV charging station usage (July 2011 to December 2020), data.paloalto.gov dataset 194693, into `acn/data_pa/pa_download.bin`.
   - Perth & Kinross Council EV charge station use, Sep 2018 to Aug 2019 (Open Government Licence v3.0), into `acn/data_pk/pk_2018_19.csv`.
 - Then: `uv run python scripts/acn_all.py --run-name myrun --seeds 700000-700199` (ACN), `--dataset pa`, `--dataset pk`.
+
+## Post hoc rounds 4 and 5 (v1.2)
+
+These checks are post hoc and explanatory. Each protocol was written and hashed before its runs.
+
+- Protocols: `acn/POSTHOC_ROUND4_PROTOCOL.md` and `acn/POSTHOC_ROUND5_PROTOCOL.md`.
+- Round 4: CE-MPC on the hash-locked T2 seeds, the retry guard with Shared-rate MPC, need-reconstruction sensitivity and analysis of existing rows. Code in `scripts/posthoc_round4.py`, `scripts/posthoc_round4_rows.py` and `src/papere/posthoc_round4.py`.
+- Round 5: every MPC at common settings (W = 24, m = 0, gamma = 0) plus Smoothed LLF and a flat-margin CE-MPC on the T2 seeds. Code in `scripts/posthoc_round5.py`.
+- Results: `results/posthoc_round4/` and `results/posthoc_round5/` (analysis JSON, manifests with protocol hash and commit, gzipped rows).
+- Run: `uv run python scripts/posthoc_round4.py --workers 6` and `uv run python scripts/posthoc_round5.py --workers 6` after the raw data pull above.
 
 Name mapping: the paper calls the five synthetic registered tests S1 to S5; the release scripts and `docs/` call them C1 to C5 (S1 = C1, …, S5 = C5).
 

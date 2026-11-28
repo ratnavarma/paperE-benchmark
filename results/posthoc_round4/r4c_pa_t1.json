@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "event_hours": [
+      17
+    ],
+    "deltas_min": [
+      30
+    ],
+    "min_remaining_kwh": 0.25,
+    "min_sessions_per_day": 10,
+    "n_boot": 10000,
+    "boot_seed": 730500,
+    "site_day_counts": {
+      "1213 Newell Rd": 4,
+      "250 Hamilton Ave": 80,
+      "275 Cambridge Ave": 74,
+      "3700 Middlefield Rd": 54,
+      "445 Bryant St": 83,
+      "475 Cambridge Ave": 83,
+      "520 Webster St": 80,
+      "528 High St": 82
+    },
+    "pooled_site_day_count": 540
+  },
+  "sites": {
+    "1213 Newell Rd": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 4,
+          "n_site_days_with_pop": 4,
+          "n_pop_sessions": 6,
+          "n_regime_sessions": 4,
+          "total_remaining_kwh": 22.355660036025217,
+          "regime_remaining_kwh": 9.437568569046842,
+          "share": 0.6666666666666666,
+          "share_ci": [
+            0.0,
+            1.0
+          ],
+          "energy_at_risk": 0.4221556667903606,
+          "energy_at_risk_ci": [
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "250 Hamilton Ave": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 80,
+          "n_site_days_with_pop": 68,
+          "n_pop_sessions": 100,
+          "n_regime_sessions": 20,
+          "total_remaining_kwh": 684.035,
+          "regime_remaining_kwh": 38.157,
+          "share": 0.2,
+          "share_ci": [
+            0.12871287128712872,
+            0.27552721088435345
+          ],
+          "energy_at_risk": 0.05578223336525179,
+          "energy_at_risk_ci": [
+            0.030670117218548603,
+            0.08909428546301938
+          ]
+        }
+      }
+    },
+    "275 Cambridge Ave": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 74,
+          "n_site_days_with_pop": 67,
+          "n_pop_sessions": 174,
+          "n_regime_sessions": 37,
+          "total_remaining_kwh": 1458.2190304615835,
+          "regime_remaining_kwh": 92.33638005943176,
+          "share": 0.21264367816091953,
+          "share_ci": [
+            0.15168539325842698,
+            0.2752808988764045
+          ],
+          "energy_at_risk": 0.06332133796814027,
+          "energy_at_risk_ci": [
+            0.041764415817405955,
+            0.08835775690687533
+          ]
+        }
+      }
+    },
+    "3700 Middlefield Rd": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 54,
+          "n_site_days_with_pop": 42,
+          "n_pop_sessions": 62,
+          "n_regime_sessions": 26,
+          "total_remaining_kwh": 335.55982945205477,
+          "regime_remaining_kwh": 43.937738319313425,
+          "share": 0.4193548387096774,
+          "share_ci": [
+            0.2884615384615385,
+            0.5588359920239281
+          ],
+          "energy_at_risk": 0.13093861202355653,
+          "energy_at_risk_ci": [
+            0.06941601892368408,
+            0.23048770943821295
+          ]
+        }
+      }
+    },
+    "445 Bryant St": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 83,
+          "n_site_days_with_pop": 69,
+          "n_pop_sessions": 147,
+          "n_regime_sessions": 33,
+          "total_remaining_kwh": 968.6333036759014,
+          "regime_remaining_kwh": 75.85339411725921,
+          "share": 0.22448979591836735,
+          "share_ci": [
+            0.15972076330532212,
+            0.29452187533184665
+          ],
+          "energy_at_risk": 0.07830971104276557,
+          "energy_at_risk_ci": [
+            0.048153108905509445,
+            0.11765817083723833
+          ]
+        }
+      }
+    },
+    "475 Cambridge Ave": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 83,
+          "n_site_days_with_pop": 75,
+          "n_pop_sessions": 199,
+          "n_regime_sessions": 54,
+          "total_remaining_kwh": 1164.621076180094,
+          "regime_remaining_kwh": 109.46952978132474,
+          "share": 0.271356783919598,
+          "share_ci": [
+            0.21212121212121213,
+            0.33004926108374383
+          ],
+          "energy_at_risk": 0.09399583437076377,
+          "energy_at_risk_ci": [
+            0.06758930901486708,
+            0.12582951694891584
+          ]
+        }
+      }
+    },
+    "520 Webster St": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 80,
+          "n_site_days_with_pop": 79,
+          "n_pop_sessions": 213,
+          "n_regime_sessions": 46,
+          "total_remaining_kwh": 2723.7645462700993,
+          "regime_remaining_kwh": 103.81602666500862,
+          "share": 0.21596244131455397,
+          "share_ci": [
+            0.15887479602432877,
+            0.277060563199177
+          ],
+          "energy_at_risk": 0.038114904905115043,
+          "energy_at_risk_ci": [
+            0.02555574567367653,
+            0.0534334171095061
+          ]
+        }
+      }
+    },
+    "528 High St": {
+      "17:00": {
+        "30": {
+          "delta_min": 30,
+          "n_site_days": 82,
+          "n_site_days_with_pop": 67,
+          "n_pop_sessions": 143,
+          "n_regime_sessions": 49,
+          "total_remaining_kwh": 876.1267612098668,
+          "regime_remaining_kwh": 97.68065453728579,
+          "share": 0.34265734265734266,
+          "share_ci": [
+            0.2585034013605442,
+            0.4285714285714286
+          ],
+          "energy_at_risk": 0.11149146317867974,
+          "energy_at_risk_ci": [
+            0.07590715590612272,
+            0.15557362567701596
+          ]
+        }
+      }
+    }
+  },
+  "pooled": {
+    "17:00": {
+      "30": {
+        "delta_min": 30,
+        "n_site_days": 540,
+        "n_site_days_with_pop": 471,
+        "n_pop_sessions": 1044,
+        "n_regime_sessions": 269,
+        "total_remaining_kwh": 8233.315207285625,
+        "regime_remaining_kwh": 570.6882920486704,
+        "share": 0.25766283524904215,
+        "share_ci": [
+          0.23039037043388788,
+          0.28458574034660994
+        ],
+        "energy_at_risk": 0.06931452005428755,
+        "energy_at_risk_ci": [
+          0.059183475017418864,
+          0.08042920216603444
+        ]
+      }
+    }
+  }
+}

@@ -51,6 +51,18 @@ PA_T1_BOOT_SEED = 730_500
 PA_T2_BOOT_SEED = 731_000
 PA_MIN_T2_SITE_DAYS = 20
 
+# Post hoc round 4 R4c delivery modes.
+PA_DELIVERY_MODES: tuple[str, ...] = ("linear", "constant_power")
+PA_CONSTANT_POWER_KW = 6.0
+
+
+def _validate_delivery_mode(delivery_mode: str) -> str:
+    if delivery_mode not in PA_DELIVERY_MODES:
+        raise ValueError(
+            f"unknown delivery_mode {delivery_mode!r}; expected one of {PA_DELIVERY_MODES}"
+        )
+    return delivery_mode
+
 _FIXED_TZ_OFFSETS: dict[str, timezone] = {
     "PST": timezone(timedelta(hours=-8)),
     "PDT": timezone(timedelta(hours=-7)),
@@ -162,6 +174,7 @@ class PACleaningReport:
     dropped_kwh_lt_0_1: int = 0
     dropped_exact_duplicate: int = 0
     kept_count: int = 0
+    constant_power_linear_fallback_count: int = 0
 
     @property
     def in_window_count(self) -> int:
@@ -210,6 +223,7 @@ class PACleaningReport:
         self.dropped_kwh_lt_0_1 += other.dropped_kwh_lt_0_1
         self.dropped_exact_duplicate += other.dropped_exact_duplicate
         self.kept_count += other.kept_count
+        self.constant_power_linear_fallback_count += other.constant_power_linear_fallback_count
 
     def as_dict(self) -> dict[str, int | str]:
         return {
@@ -230,6 +244,7 @@ class PACleaningReport:
             "after_kwh_ge_0_1": self.after_kwh_ge_0_1,
             "dropped_exact_duplicate": self.dropped_exact_duplicate,
             "kept_count": self.kept_count,
+            "constant_power_linear_fallback_count": self.constant_power_linear_fallback_count,
         }
 
 
@@ -250,6 +265,7 @@ def clean_pa_rows(
     window_start: date = PA_WINDOW_START,
     window_end: date = PA_WINDOW_END,
     tz_name: str = PA_TIMEZONE,
+    delivery_mode: str = "linear",
 ) -> tuple[dict[str, list[Session]], dict[str, PACleaningReport]]:
     """Clean raw Palo Alto CSV row dicts and group ``Session`` objects by ``Address 1``.
 
@@ -257,7 +273,15 @@ def clean_pa_rows(
     every non-empty site with at least one in-window row, and ``reports_by_site`` tracks
     counts for all encountered sites so ``summarize_pa_cleaning(reports_by_site)``
     accounts for every input row.
+
+    ``delivery_mode`` controls the within-session delivered-energy curve:
+    - ``"linear"`` (default): uniform power over ``[connection_ts, disconnect_ts]``.
+    - ``"constant_power"``: constant ``6.0`` kW from plug-in until session energy is met,
+      then idle until unplug; falls back to linear (and increments
+      ``constant_power_linear_fallback_count``) if the stay is too short to deliver
+      ``Energy (kWh)`` at 6 kW.
     """
+    _validate_delivery_mode(delivery_mode)
     tz = ZoneInfo(tz_name)
     site_filter = {s.strip() for s in sites} if sites is not None else None
     dedup_fields = tuple(fieldnames) if fieldnames is not None else None
@@ -349,6 +373,15 @@ def clean_pa_rows(
         uid_raw = (row.get("User ID") or "").strip()
         uid = uid_raw if uid_raw else None
 
+        delivery_power_kw: float | None = None
+        if delivery_mode == "constant_power":
+            dur_h = (disc_ts - conn_ts) / 3600.0
+            if kwh > PA_CONSTANT_POWER_KW * dur_h + 1e-12:
+                rep.constant_power_linear_fallback_count += 1
+                delivery_power_kw = None
+            else:
+                delivery_power_kw = PA_CONSTANT_POWER_KW
+
         rep.kept_count += 1
         sessions_by_site[site].append(
             Session(
@@ -368,6 +401,7 @@ def clean_pa_rows(
                 current_1m=_EMPTY_F64,
                 _cum_area=_ZERO_CUM,
                 _total_area=0.0,
+                delivery_power_kw=delivery_power_kw,
             )
         )
 
@@ -419,8 +453,10 @@ def load_pa_sites(
     window_end: date = PA_WINDOW_END,
     max_rows: int | None = None,
     max_sessions_per_site: int | None = None,
+    delivery_mode: str = "linear",
 ) -> tuple[dict[str, list[Session]], dict[str, PACleaningReport]]:
     """Load and clean Palo Alto sessions from ``csv_path``, grouped by ``Address 1``."""
+    _validate_delivery_mode(delivery_mode)
     p = Path(csv_path)
     with p.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
@@ -436,6 +472,7 @@ def load_pa_sites(
             sites=sites,
             window_start=window_start,
             window_end=window_end,
+            delivery_mode=delivery_mode,
         )
     if max_sessions_per_site is not None:
         cap = int(max_sessions_per_site)

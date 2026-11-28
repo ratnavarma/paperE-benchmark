@@ -33,6 +33,13 @@ DEFAULT_TIMEZONE = "America/Los_Angeles"
 MAX_DURATION_S = 24.0 * 3600.0
 MIN_KWH_DELIVERED = 0.1
 MIN_SESSIONS_PER_DAY = 10
+NEED_MODES: tuple[str, ...] = ("requested", "delivered")
+
+
+def _validate_need_mode(need_mode: str) -> str:
+    if need_mode not in NEED_MODES:
+        raise ValueError(f"unknown need_mode {need_mode!r}; expected one of {NEED_MODES}")
+    return need_mode
 
 _DATE_EPOCH_CACHE: dict[str, float] = {}
 _TZ_CACHE: dict[str, ZoneInfo] = {}
@@ -126,8 +133,21 @@ def resample_locf(raw_ts: np.ndarray, raw_vals: np.ndarray, grid_ts: np.ndarray)
     return out
 
 
-def extract_need(raw: dict, kwh_delivered: float) -> tuple[float, str]:
-    """Return ``(need_kwh, need_source)`` per protocol section 0."""
+def extract_need(
+    raw: dict,
+    kwh_delivered: float,
+    *,
+    need_mode: str = "requested",
+) -> tuple[float, str]:
+    """Return ``(need_kwh, need_source)`` per protocol section 0 or post hoc round 4 R4c.
+
+    - ``need_mode="requested"`` (default): last finite ``kWhRequested`` in ``userInputs``,
+      else ``kwh_delivered``.
+    - ``need_mode="delivered"``: ``kwh_delivered`` for every session.
+    """
+    _validate_need_mode(need_mode)
+    if need_mode == "delivered":
+        return float(kwh_delivered), "delivered"
     inputs = raw.get("userInputs")
     if isinstance(inputs, list):
         for entry in reversed(inputs):
@@ -189,6 +209,7 @@ class Session:
     current_1m: np.ndarray     # [M] float64 charging current (A), NaN before first sample
     _cum_area: np.ndarray = field(repr=False)  # [M+1] cumulative integral of max(current, 0) * dt_s
     _total_area: float = field(repr=False)
+    delivery_power_kw: float | None = None  # optional constant-power delivery rate (kW)
 
     @property
     def duration_s(self) -> float:
@@ -200,6 +221,9 @@ class Session:
             return 0.0
         if t_ts >= self.disconnect_ts:
             return self.kwh_delivered
+        if self.delivery_power_kw is not None:
+            elapsed_h = (t_ts - self.connection_ts) / 3600.0
+            return min(self.kwh_delivered, self.delivery_power_kw * elapsed_h)
         if self._total_area <= 0.0:
             frac = (t_ts - self.connection_ts) / self.duration_s
             return self.kwh_delivered * frac
@@ -262,8 +286,15 @@ class SiteDay:
         return dt.timestamp()
 
 
-def clean_session(raw: dict, site: str, report: CleaningReport | None = None) -> Session | None:
+def clean_session(
+    raw: dict,
+    site: str,
+    report: CleaningReport | None = None,
+    *,
+    need_mode: str = "requested",
+) -> Session | None:
     """Clean one raw ACN session dict in protocol order and resample to 1 minute."""
+    _validate_need_mode(need_mode)
     if report is not None:
         report.raw_count += 1
 
@@ -315,7 +346,7 @@ def clean_session(raw: dict, site: str, report: CleaningReport | None = None) ->
     local_dt = datetime.fromtimestamp(conn_ts, tz=_get_tz(tz_name))
     local_d = local_dt.date()
 
-    need_kwh, need_source = extract_need(raw, kwh)
+    need_kwh, need_source = extract_need(raw, kwh, need_mode=need_mode)
 
     # 1-minute grid over connected window [conn_ts, disc_ts)
     dur = disc_ts - conn_ts
@@ -382,22 +413,27 @@ def load_site(
     data_dir: Path | str = DEFAULT_DATA_DIR,
     *,
     max_sessions: int | None = None,
+    need_mode: str = "requested",
 ) -> tuple[list[Session], CleaningReport]:
     """Load and clean sessions for ``site`` from ``<data_dir>/acn_<site>.json.gz``."""
+    _validate_need_mode(need_mode)
     path = Path(data_dir) / f"acn_{site}.json.gz"
     raw_items = load_raw_sessions(path, max_sessions=max_sessions)
-    return clean_sessions(raw_items, site=site)
+    return clean_sessions(raw_items, site=site, need_mode=need_mode)
 
 
 def clean_sessions(
     raw_items: Iterable[dict],
     site: str,
+    *,
+    need_mode: str = "requested",
 ) -> tuple[list[Session], CleaningReport]:
     """Clean an iterable of raw session dicts and return ``(sessions, report)``."""
+    _validate_need_mode(need_mode)
     report = CleaningReport(site=site)
     cleaned: list[Session] = []
     for raw in raw_items:
-        sess = clean_session(raw, site=site, report=report)
+        sess = clean_session(raw, site=site, report=report, need_mode=need_mode)
         if sess is not None:
             cleaned.append(sess)
     return cleaned, report
@@ -408,12 +444,19 @@ def load_all_sites(
     data_dir: Path | str = DEFAULT_DATA_DIR,
     *,
     max_sessions_per_site: int | None = None,
+    need_mode: str = "requested",
 ) -> tuple[dict[str, list[Session]], dict[str, CleaningReport]]:
     """Load and clean all requested sites."""
+    _validate_need_mode(need_mode)
     by_site: dict[str, list[Session]] = {}
     reports: dict[str, CleaningReport] = {}
     for site in sites:
-        sessions, rep = load_site(site, data_dir=data_dir, max_sessions=max_sessions_per_site)
+        sessions, rep = load_site(
+            site,
+            data_dir=data_dir,
+            max_sessions=max_sessions_per_site,
+            need_mode=need_mode,
+        )
         by_site[site] = sessions
         reports[site] = rep
     return by_site, reports

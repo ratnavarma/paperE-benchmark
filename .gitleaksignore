@@ -1,3 +1,5 @@
 # False positives: a metric-name constant ("R_avoid_kwh_per100"), not a key.
 src/papere/analysis.py:generic-api-key:79
 src/papere/runner.py:generic-api-key:92
+acn/evidence/posthoc_round2.py:generic-api-key:7
+src/papere/posthoc_round3.py:generic-api-key:43

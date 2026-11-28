@@ -1,0 +1,189 @@
+{
+  "smoke": false,
+  "blocks": [
+    "r4a",
+    "r4b",
+    "r4c"
+  ],
+  "datasets": [
+    "acn",
+    "pa"
+  ],
+  "workers": 6,
+  "out_dir": "/Users/ratnavarma/08_Experiments/paperE/results/posthoc_round4",
+  "site_day_counts": {
+    "acn_base": {
+      "total_eligible_site_days": 133,
+      "used_site_days": 133
+    },
+    "pa_base": {
+      "total_eligible_site_days": 82,
+      "used_site_days": 82
+    },
+    "r4c_acn": {
+      "total_eligible_site_days": 71,
+      "used_site_days": 71
+    },
+    "r4c_pa": {
+      "total_eligible_site_days": 15,
+      "used_site_days": 15
+    }
+  },
+  "ce_llf_verification": {
+    "acn": {
+      "passed": true,
+      "n_seeds": 5,
+      "seeds": [
+        700000,
+        700001,
+        700002,
+        700003,
+        700004
+      ],
+      "cells": [
+        "F0R_M3_dA2_db0_rho0.95_r0.3",
+        "F0R_M3_dA1_db0_rho1.15_r0.3",
+        "F0R_M3_dA4_db0_rho1.15_r0.3"
+      ],
+      "n_rows_checked": 15,
+      "tol": 1e-12
+    },
+    "pa": {
+      "passed": true,
+      "n_seeds": 5,
+      "seeds": [
+        730000,
+        730001,
+        730002,
+        730003,
+        730004
+      ],
+      "cells": [
+        "F0R_M3_dA2_db0_rho0.95_r0.3",
+        "F0R_M3_dA1_db0_rho1.15_r0.3",
+        "F0R_M3_dA4_db0_rho1.15_r0.3"
+      ],
+      "n_rows_checked": 15,
+      "tol": 1e-12
+    }
+  },
+  "row_counts": {
+    "r4a_acn": {
+      "block": "r4a",
+      "dataset": "acn",
+      "n_seeds": 200,
+      "n_cells": 3,
+      "n_site_days": 133,
+      "rows_written": 1200,
+      "rows_skipped": 0,
+      "total_rows": 1200
+    },
+    "r4a_pa": {
+      "block": "r4a",
+      "dataset": "pa",
+      "n_seeds": 200,
+      "n_cells": 3,
+      "n_site_days": 82,
+      "rows_written": 1200,
+      "rows_skipped": 0,
+      "total_rows": 1200
+    },
+    "r4b_acn": {
+      "block": "r4b",
+      "dataset": "acn",
+      "n_seeds": 200,
+      "n_cells": 2,
+      "n_site_days": 133,
+      "rows_written": 1200,
+      "rows_skipped": 0,
+      "total_rows": 1200
+    },
+    "r4b_pa": {
+      "block": "r4b",
+      "dataset": "pa",
+      "n_seeds": 200,
+      "n_cells": 2,
+      "n_site_days": 82,
+      "rows_written": 1200,
+      "rows_skipped": 0,
+      "total_rows": 1200
+    },
+    "r4c_acn": {
+      "block": "r4c",
+      "dataset": "acn",
+      "n_seeds": 200,
+      "n_cells": 1,
+      "n_site_days": 71,
+      "total_eligible_t2_site_days": 71,
+      "rows_written": 800,
+      "rows_skipped": 0,
+      "total_rows": 800
+    },
+    "r4c_pa": {
+      "block": "r4c",
+      "dataset": "pa",
+      "n_seeds": 200,
+      "n_cells": 1,
+      "n_site_days": 15,
+      "total_eligible_t2_site_days": 15,
+      "rows_written": 800,
+      "rows_skipped": 0,
+      "total_rows": 800
+    }
+  },
+  "timings_s": {
+    "acn_base_load_s": 73.744,
+    "pa_base_load_s": 2.265,
+    "reg_acn_rows_load_s": 0.213,
+    "reg_pa_rows_load_s": 0.203,
+    "r4a_acn_verify_s": 0.128,
+    "r4a_acn_s": 4.575,
+    "r4a_acn_analyse_s": 0.032,
+    "r4a_pa_verify_s": 0.054,
+    "r4a_pa_s": 2.204,
+    "r4a_pa_analyse_s": 0.025,
+    "r4b_acn_s": 5.994,
+    "r4b_acn_analyse_s": 0.023,
+    "r4b_pa_s": 2.878,
+    "r4b_pa_analyse_s": 0.019,
+    "r4c_acn_load_s": 73.377,
+    "r4c_acn_t1_s": 0.054,
+    "r4c_acn_s": 3.34,
+    "r4c_acn_analyse_s": 0.029,
+    "r4c_pa_load_s": 2.384,
+    "r4c_pa_t1_s": 0.121,
+    "r4c_pa_s": 2.03,
+    "r4c_pa_analyse_s": 0.019
+  },
+  "total_wall_s": 173.712,
+  "projected_full_run_s": {
+    "at_workers": 6,
+    "shared_load_s": 76.42,
+    "by_block_s": {
+      "r4a": 7.02,
+      "r4b": 8.91,
+      "r4c": 81.36
+    },
+    "by_block_min": {
+      "r4a": 0.12,
+      "r4b": 0.15,
+      "r4c": 1.36
+    },
+    "components": {
+      "r4a_acn_sim_s": 4.58,
+      "r4a_acn_total_s": 4.74,
+      "r4a_pa_sim_s": 2.2,
+      "r4a_pa_total_s": 2.28,
+      "r4b_acn_sim_s": 5.99,
+      "r4b_acn_total_s": 6.02,
+      "r4b_pa_sim_s": 2.88,
+      "r4b_pa_total_s": 2.9,
+      "r4c_acn_sim_s": 3.34,
+      "r4c_acn_total_s": 76.8,
+      "r4c_pa_sim_s": 2.03,
+      "r4c_pa_total_s": 4.56
+    },
+    "total_s": 173.71,
+    "total_min": 2.9
+  }
+}

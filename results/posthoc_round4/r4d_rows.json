@@ -1,0 +1,831 @@
+{
+ "meta": {
+  "label": "post hoc round 4 (R4d, existing rows)",
+  "git": {
+   "commit": "6e3bcded79e165ad9e2ed9806131b6f72e1567c4",
+   "dirty": false
+  },
+  "bootstrap": {
+   "n_boot": 10000,
+   "seed": 780501,
+   "level": 0.95
+  },
+  "inputs_sha256": {
+   "results/acn/registered_2026-11-26/t2_rows.jsonl": "1778529d9d2baf5e7c97a2e5cf9d613a059ba7436fd0413093712e104ec61252",
+   "results/acn/pa_registered_2026-11-26/t2_rows.jsonl": "6270794b04f5354750c217285aceb26882e0658f9aa1c3837c224c235f66954f",
+   "results/posthoc_round3/m3_acn_rows.jsonl": "445d6ce26d5bf28d8eb0da49bb21ea2f5f3fe70a0660e039ace0fc77b2b99dd5",
+   "results/posthoc_round3/m3_pa_rows.jsonl": "93d15e0465608095e385f40bf3ee80a5efd7114f038f166b481becf42aa79c53",
+   "results/f0r_confirm/rows.jsonl": "adfafd4a9be402866343760f4f9af249f2a55a1f5bd555758f0a543e01d18698",
+   "results/e3_conditioned.json": "cdff75dc870025ef3b91f18b514c11a3e2c4faccdbe7ef41ed92c4ef57b64c69",
+   "results/TUNING_FROZEN.json": "d4b4d4ee5142154eb09ad0dff93a36e8e1a06d1e6a88c4c92bee9561a531aa10"
+  }
+ },
+ "numbers": {
+  "r4d/acn/ref/need_kwh_per100": {
+   "value": 1278.2791865833162,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "mean remaining need at 17:00",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/ref/oracle_rstar_kwh_per100": {
+   "value": 836.0883986044178,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "mean R* (Oracle bound residual)",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/ref/oracle_rstar_over_need": {
+   "value": 0.6540733881767876,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R* / mean need",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/oracle_misses_per100": {
+   "value": 69.61721297377561,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "per 100",
+   "statistic": "Oracle bound deadline misses",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/ce_llf/ravoid_over_recoverable": {
+   "value": 0.043261958634370594,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/ce_llf/limit_excess_kwh": {
+   "value": 0.03443058837170944,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/ce_llf/limit_excess_events_share": {
+   "value": 0.43,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/pop_mpc/ravoid_over_recoverable": {
+   "value": 0.039768996297149986,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/pop_mpc/limit_excess_kwh": {
+   "value": 0.03550642547059332,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/pop_mpc/limit_excess_events_share": {
+   "value": 0.42,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/guarded_mpc_e1/ravoid_over_recoverable": {
+   "value": 0.021818539808627406,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/guarded_mpc_e1/limit_excess_kwh": {
+   "value": 0.043395531538059015,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/guarded_mpc_e1/limit_excess_events_share": {
+   "value": 0.495,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/acn/ref/shared_minus_targeted_ravoid": {
+   "value": 7.937526499240727,
+   "ci_lo": 6.148856418437072,
+   "ci_hi": 9.828890022883593,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/tight15/shared_minus_targeted_ravoid": {
+   "value": 7.2916806530971465,
+   "ci_lo": 5.875066945337052,
+   "ci_hi": 8.810362044961872,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/tight60/shared_minus_targeted_ravoid": {
+   "value": 10.207476783160043,
+   "ci_lo": 8.024086127051456,
+   "ci_hi": 12.497619969799246,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/tight/shared_minus_targeted_change_60_minus_15": {
+   "value": 2.9157961300628985,
+   "ci_lo": 1.1830881313313526,
+   "ci_hi": 4.626382067897852,
+   "unit": "kWh per 100",
+   "statistic": "paired change of the Shared - Targeted gap, 60 min minus 15 min, clustered",
+   "source_file": "results/acn/registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/acn/replicate_s0/shared_share": {
+   "value": 0.25502393027435827,
+   "ci_lo": 0.11051112334074678,
+   "ci_hi": 0.37903339937879005,
+   "unit": "ratio",
+   "statistic": "ratio of means (ce_llf - pop_mpc)/(ce_llf - guarded_mpc_e1), cell F0R_M3_dA2_db0_rho0.95_r0.3, clustered",
+   "source_file": "results/posthoc_round3/m3_acn_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/ref/need_kwh_per100": {
+   "value": 620.3943452380953,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "mean remaining need at 17:00",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/ref/oracle_rstar_kwh_per100": {
+   "value": 308.6698908730159,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "mean R* (Oracle bound residual)",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/ref/oracle_rstar_over_need": {
+   "value": 0.4975382081449411,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R* / mean need",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/oracle_misses_per100": {
+   "value": 86.14642857142859,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "per 100",
+   "statistic": "Oracle bound deadline misses",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/ce_llf/ravoid_over_recoverable": {
+   "value": 0.04814026556382386,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/ce_llf/limit_excess_kwh": {
+   "value": 0.014531994897192892,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/ce_llf/limit_excess_events_share": {
+   "value": 0.425,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/pop_mpc/ravoid_over_recoverable": {
+   "value": 0.034918245518839215,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/pop_mpc/limit_excess_kwh": {
+   "value": 0.014917958929242952,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/pop_mpc/limit_excess_events_share": {
+   "value": 0.42,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/guarded_mpc_e1/ravoid_over_recoverable": {
+   "value": 0.02562534162162764,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "ratio",
+   "statistic": "mean R_avoid / (mean need - mean R*)",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/guarded_mpc_e1/limit_excess_kwh": {
+   "value": 0.015799000844697205,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per event",
+   "statistic": "mean 0.25 * violation_kwslot",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/guarded_mpc_e1/limit_excess_events_share": {
+   "value": 0.435,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "share",
+   "statistic": "share of events with any slot over the limit",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)"
+  },
+  "r4d/pa/ref/shared_minus_targeted_ravoid": {
+   "value": 2.8968253968253963,
+   "ci_lo": 0.43201245102972197,
+   "ci_hi": 5.307852722192823,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/tight15/shared_minus_targeted_ravoid": {
+   "value": 2.508134920634921,
+   "ci_lo": 0.6874589748179973,
+   "ci_hi": 4.412641303377344,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/tight60/shared_minus_targeted_ravoid": {
+   "value": 4.026587301587302,
+   "ci_lo": 1.1258522591855933,
+   "ci_hi": 7.018316412859559,
+   "unit": "kWh per 100",
+   "statistic": "mean paired R_avoid(Shared) - R_avoid(Targeted), site-day clustered",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/tight/shared_minus_targeted_change_60_minus_15": {
+   "value": 1.5184523809523802,
+   "ci_lo": -0.504856977513227,
+   "ci_hi": 3.5008446211335635,
+   "unit": "kWh per 100",
+   "statistic": "paired change of the Shared - Targeted gap, 60 min minus 15 min, clustered",
+   "source_file": "results/acn/pa_registered_2026-11-26/t2_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/pa/replicate_s0/shared_share": {
+   "value": 0.45477692428728755,
+   "ci_lo": 0.15733476990310055,
+   "ci_hi": 0.6326980649615676,
+   "unit": "ratio",
+   "statistic": "ratio of means (ce_llf - pop_mpc)/(ce_llf - guarded_mpc_e1), cell F0R_M3_dA2_db0_rho0.95_r0.3, clustered",
+   "source_file": "results/posthoc_round3/m3_pa_rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho0.95/contrast": {
+   "value": 0.6895833333333333,
+   "ci_lo": 0.33125,
+   "ci_hi": 1.0562499999999995,
+   "unit": "kWh per 100",
+   "statistic": "held-out: mean gap over dA{2,4} minus mean gap over dA{0,1}, gap = R_avoid(pop_mpc) - R_avoid(guarded_mpc_e1), unclustered 95%",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho0.95/gap_dA0": {
+   "value": -0.008333333333333335,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho0.95/gap_dA1": {
+   "value": 0.5458333333333333,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho0.95/gap_dA2": {
+   "value": 1.1083333333333334,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho0.95/gap_dA4": {
+   "value": 0.8083333333333332,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho1.15/contrast": {
+   "value": 0.91875,
+   "ci_lo": 0.5729166666666669,
+   "ci_hi": 1.2749999999999995,
+   "unit": "kWh per 100",
+   "statistic": "held-out: mean gap over dA{2,4} minus mean gap over dA{0,1}, gap = R_avoid(pop_mpc) - R_avoid(guarded_mpc_e1), unclustered 95%",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho1.15/gap_dA0": {
+   "value": -0.020833333333333336,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho1.15/gap_dA1": {
+   "value": 1.1125,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho1.15/gap_dA2": {
+   "value": 1.2416666666666667,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/heldout/e1_fixed/M3_rho1.15/gap_dA4": {
+   "value": 1.6875,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "kWh per 100",
+   "statistic": "held-out mean gap, Shared-rate comparator",
+   "source_file": "results/f0r_confirm/rows.jsonl",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 200
+  },
+  "r4d/prop1/max_abs_dev_wh": {
+   "value": 80.0,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "Wh",
+   "statistic": "max |measured - closed form| over 144 'R_pop' points, 1 unit = 250 Wh",
+   "source_file": "results/e3_conditioned.json",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 144
+  },
+  "r4d/prop2/max_abs_dev_wh": {
+   "value": 57.5,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "Wh",
+   "statistic": "max |measured - closed form| over 24 'gap_e1' points, 1 unit = 250 Wh",
+   "source_file": "results/e3_conditioned.json",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 24
+  },
+  "r4d/prop1_gap_oracle/max_abs_dev_wh": {
+   "value": 80.0,
+   "ci_lo": null,
+   "ci_hi": null,
+   "unit": "Wh",
+   "statistic": "max |measured - closed form| over 144 'gap_oracle' points, 1 unit = 250 Wh",
+   "source_file": "results/e3_conditioned.json",
+   "label": "post hoc round 4 (R4d, existing rows)",
+   "n": 144
+  }
+ },
+ "tuned_settings": {
+  "mpc_ce": {
+   "F0R_M0_dA0_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA0_db0_rho1.15_r0.3": {
+    "W": 4,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA1_db0_rho0.95_r0.3": {
+    "W": 4,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA1_db0_rho1.15_r0.3": {
+    "W": 8,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA2_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA4_db0_rho0.95_r0.3": {
+    "W": 2,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M0_dA4_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 2
+   },
+   "F0R_M1_dA2_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA0_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA0_db0_rho1.15_r0.3": {
+    "W": 4,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA0_db2_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA1_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA1_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA2_db0_rho0.7_r0.3": {
+    "W": 8,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA2_db0_rho0.95_r1": {
+    "W": 4,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA2_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA4_db0_rho0.95_r0.3": {
+    "W": 4,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M3_dA4_db0_rho1.15_r0.3": {
+    "W": 2,
+    "m": 0,
+    "k": 0
+   },
+   "F0R_M5_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "k": 0
+   }
+  },
+  "pop_mpc": {
+   "F0R_M0_dA0_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 1.0
+   },
+   "F0R_M0_dA0_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M0_dA1_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA1_db0_rho1.15_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA2_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M0_dA4_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA4_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M1_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA0_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 1.0
+   },
+   "F0R_M3_dA0_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA0_db2_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 2.0
+   },
+   "F0R_M3_dA1_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M3_dA1_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M3_dA2_db0_rho0.7_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.95_r1": {
+    "W": 24,
+    "m": 0,
+    "gamma": 2.0
+   },
+   "F0R_M3_dA2_db0_rho1.15_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA4_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M3_dA4_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M5_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   }
+  },
+  "guarded_mpc_e1": {
+   "F0R_M0_dA0_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 1.0
+   },
+   "F0R_M0_dA0_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M0_dA1_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA1_db0_rho1.15_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA2_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M0_dA4_db0_rho0.95_r0.3": {
+    "W": 8,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M0_dA4_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M1_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA0_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA0_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 2.0
+   },
+   "F0R_M3_dA0_db2_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 2.0
+   },
+   "F0R_M3_dA1_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA1_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.7_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA2_db0_rho0.95_r1": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M3_dA2_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA4_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   },
+   "F0R_M3_dA4_db0_rho1.15_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.0
+   },
+   "F0R_M5_dA2_db0_rho0.95_r0.3": {
+    "W": 24,
+    "m": 0,
+    "gamma": 0.5
+   }
+  }
+ }
+}
